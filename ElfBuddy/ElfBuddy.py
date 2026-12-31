@@ -49,7 +49,7 @@ GITHUB_RAW = "https://raw.githubusercontent.com"
 GITHUB_TIMEOUT = 6.0             # seconds; a dead network must not freeze the buddy
 GITHUB_MIN_GAP = 6 * 3600.0      # never ask GitHub more often than this, in seconds
 GITHUB_ERR_GAP = 300.0           # ...and after a failure, cool down this long
-GITHUB_USER_AGENT = "ElfBuddy-update-check/1"  # no user data in it
+GITHUB_USER_AGENT = "ElfBuddy-update-check (pack v1.4.0)"   # no user data in it
 
 
 # --------------------------------------------------------------------------
@@ -547,11 +547,17 @@ def parse_repo(spec):
     return parts[0], name
 
 
+# Where manifest.json can live inside a repository. This pack keeps it in ElfBuddy/,
+# because that folder IS the zip; a fork that puts the program at the root of the repo
+# still answers, and so does the old flat layout. Tried in order, first json wins.
+MANIFEST_PATHS = ("ElfBuddy/manifest.json", "manifest.json", "app/manifest.json")
+
+
 def github_urls(owner, name, ref=GITHUB_REF):
-    """The three addresses one repo answers on. ref is a branch or a tag."""
+    """The addresses one repository answers on. ref is a branch or a tag."""
     base = "%s/%s/%s" % (GITHUB_RAW, owner, name)
     api = "%s/repos/%s/%s" % (GITHUB_API, owner, name)   # GITHUB_API is the api root
-    return {"manifest": "%s/%s/manifest.json" % (base, ref),
+    return {"manifests": ["%s/%s/%s" % (base, ref, p) for p in MANIFEST_PATHS],
             "release": "%s/releases/latest" % (api,),
             "page": "https://github.com/%s/%s" % (owner, name),
             "downloads": "https://github.com/%s/%s/releases/latest" % (owner, name)}
@@ -573,6 +579,19 @@ def compare_versions(installed, remote):
     a = a + (0,) * (n - len(a))
     b = b + (0,) * (n - len(b))
     return 1 if b > a else (-1 if b < a else 0)
+
+
+def describe_http_error(err):
+    """GitHub answers 403 for a few unrelated reasons; say which one it was."""
+    e = str(err)
+    if "403" in e and "rate limit" in e.lower():
+        return ("GitHub is rate limiting this network right now (HTTP 403) - "
+                "try again in an hour")
+    if "403" in e:
+        return "GitHub refused the request (HTTP 403 - token permission or rate limit)"
+    if "404" in e:
+        return "not found in the repository (HTTP 404)"
+    return e
 
 
 def http_get(url, token="", timeout=GITHUB_TIMEOUT):
@@ -764,13 +783,19 @@ def check_github(settings=None, buddy=None, force=False, notify=False, quiet=Fal
                        time.strftime("%H:%M", time.localtime(float(gh["last_time"]) + gap))))
             return ["Already checked recently"], dict(gh, update_available=None, throttled=True)
     urls = github_urls(owner, name)
-    status, body, err = http_get(urls["manifest"], s.get("updatetoken", ""))
+    body, err, used = b"", "no manifest.json found in the repository", ""
+    for cand in urls["manifests"]:
+        status, body, err = http_get(cand, s.get("updatetoken", ""))
+        if err:
+            continue
+        used = cand
+        break
     info = {"installed": VERSION, "repo": "%s/%s" % (owner, name), "url": urls["page"],
             "download_url": urls["downloads"], "update_available": None, "error": ""}
     out = []
     if err:
-        info["error"] = err
-        out.append("GITHUB: could not read %s (%s)" % (urls["manifest"], err))
+        info["error"] = describe_http_error(err)
+        out.append("GITHUB: could not read the repository (%s)" % describe_http_error(err))
         remote, notes, asset = "", "", ""
     else:
         try:
@@ -782,7 +807,7 @@ def check_github(settings=None, buddy=None, force=False, notify=False, quiet=Fal
         except ValueError:
             info["error"] = "manifest.json is not valid json"
             out.append("GITHUB: %s did not contain json (%d bytes)"
-                       % (urls["manifest"], len(body)))
+                       % (used, len(body)))
             remote, notes, asset = "", "", ""
     if remote:
         info["remote"] = remote

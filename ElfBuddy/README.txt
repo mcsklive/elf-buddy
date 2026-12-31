@@ -121,9 +121,15 @@ updatecheck ใน settings.txt) โปรแกรมจะขอ manifest.json
                            เพื่อเปิดหน้าดาวน์โหลดของ repo, กด No แล้วใช้เวอร์ชันเดิมต่อได้)
                            และเขียนไว้ใน elfbuddy.log ขึ้นต้นด้วย UPDATE AVAILABLE:
     เท่ากัน / เก่ากว่า      -> บอกแค่ว่า "this is the latest version" ไม่เด้งกวน
-    เข้าไม่ได้                 -> log บอกว่าอ่านไม่เจอ (HTTP/ timeout) แล้วจบ ไม่ค้าง ไม่เด้ง
+    เข้าไม่ได้                 -> log บอกเหตุผล (HTTP / timeout) แล้วจบ ไม่ค้าง ไม่เด้ง
+                                 ถ้าขึ้น "GitHub is rate limiting" = เครือข่ายนั้นถาม api.github.com
+                                 เกินโควตาของ IP (60 ครั้ง/ชม.) ไม่ใช่ความผิดของโปรแกรม
+                                 รอราวหนึ่งชม.แล้วกดปุ่มใหม่
 ค่าที่ปรับได้ (settings.txt):
-    updaterepo=owner/name     หรือวางลิงก์ https://github.com/... ทั้งเส้นก็ได้
+    updaterepo=mcsklive/elf-buddy  แพ็กนี้ตั้งไว้แล้ว โปรแกรมอ่าน ElfBuddy/manifest.json
+                                   ถ้า fork ของคุณวางโปรแกรมไว้ที่รากของ repo มันจะลอง
+                                   manifest.json กับ app/manifest.json ให้เอง
+                                   (หรือวางลิงก์ https://github.com/... ทั้งเส้นก็ได้)
     updatecheck=startup       ถามครั้งเดียวตอนเปิดโปรแกรม และห่างกันอย่างน้อย 6 ชั่วโมง
     updatecheck=panel         ถามเมื่อกดปุ่มเท่านั้น
     updatecheck=off           ไม่ต่อเน็ตเลย (ปลอดภัยสุดสำหรับเครื่องที่มีคนใช้ร่วม)
@@ -354,10 +360,16 @@ the running one:
                          written to the log as "UPDATE AVAILABLE: ...", so it is never only
                          a popup you can miss.
     same or older        the log says "this is the latest version" - no popup, no nagging.
-    unreachable          the log says the address could not be read (HTTP code or timeout)
-                         and nothing else happens. A dead network cannot freeze the buddy.
+    unreachable          the log says why (HTTP code or timeout) and nothing else happens. A
+                         dead network cannot freeze the buddy. "GitHub is rate limiting" means
+                         that network has asked api.github.com more than 60 times an hour - an IP
+                         limit, not a fault here: wait an hour and press the button again.
 settings.txt controls it:
-    updaterepo=owner/name       or paste the whole https://github.com/owner/name link
+    updaterepo=mcsklive/elf-buddy   already set in this pack. It reads ElfBuddy/manifest.json;
+                                    a fork that keeps the program at the root of the repository
+                                    works too, because manifest.json and app/manifest.json are
+                                    tried as well. A full https://github.com/owner/name link
+                                    is accepted here.
     updatecheck=startup         ask once when the program opens, then at most every 6 h
     updatecheck=panel           only when you press the button
     updatecheck=off             no request, ever - this switches the one network feature off

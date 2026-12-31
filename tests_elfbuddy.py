@@ -534,8 +534,22 @@ import re as _re
 _hosts = sorted(set(_re.findall(r"https://[a-z.]+", src_txt)))
 check("only github hosts appear in the source", _hosts,
       ["https://api.github.com", "https://github.com", "https://raw.githubusercontent.com"])
+_u = eb.github_urls("me", "elfbuddy")
 check("github_urls does not double the /repos segment",
-      "//repos/repos/" in "".join(eb.github_urls("me", "elfbuddy").values()), False)
+      "//repos/repos/" in "".join(str(v) for v in _u.values()), False)
+check("the release endpoint is the api root + /repos",
+      _u["release"], eb.GITHUB_API + "/repos/me/elfbuddy/releases/latest")
+# the repository holds the pack in ElfBuddy/, so that is the path that must be tried first
+check("manifest candidates are tried in order", _u["manifests"],
+      [eb.GITHUB_RAW + "/me/elfbuddy/main/" + x for x in
+       ("ElfBuddy/manifest.json", "manifest.json", "app/manifest.json")])
+check("this pack really is at the first candidate",
+      os.path.exists(os.path.join(PACK, "manifest.json")), True)
+check("GitHub rate limiting is explained, not a bare 403",
+      "rate limiting" in eb.describe_http_error("HTTP 403: API rate limit exceeded for 1.2.3.4"), True)
+check("a missing file says not found", "not found" in eb.describe_http_error("HTTP 404: Not Found"), True)
+check("the release fallback only runs when no manifest answered",
+      'if info["update_available"] is None:' in src_txt, True)
 check("no download primitive in the source",
       [w for w in ("urlretrieve", "Content-Disposition", "chunk_size") if w in src_txt], [])
 check("check_github writes no file except its own bookkeeping",

@@ -48,7 +48,7 @@ check("garbage", eb.parse_repo("not a repo"), ("", ""))
 check("empty", eb.parse_repo(""), ("", ""))
 check("one part", eb.parse_repo("justowner"), ("", ""))
 u = eb.github_urls("me", "elfbuddy")
-check("the manifest lives on raw", u["manifest"].startswith(eb.GITHUB_RAW + "/me/elfbuddy/main/"), True)
+check("the manifest lives on raw", u["manifests"][0].startswith(eb.GITHUB_RAW + "/me/elfbuddy/main/"), True)
 check("the release lives on api", u["release"], eb.GITHUB_API + "/repos/me/elfbuddy/releases/latest")
 check("no doubled /repos/repos", "//repos/repos/" in json.dumps(u), False)
 check("compare 1.4.0 vs 1.5.1", eb.compare_versions("1.4.0", "1.5.1"), 1)
@@ -116,7 +116,7 @@ eb.GITHUB_RAW = "http://127.0.0.1:%d" % port
 eb.GITHUB_API = "http://127.0.0.1:%d" % port
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
-MANIFEST_DIR = os.path.join(DOCROOT, "me", "elfbuddy", "main")
+MANIFEST_DIR = os.path.join(DOCROOT, "me", "elfbuddy", "main", "ElfBuddy")
 RELEASE_FILE = os.path.join(DOCROOT, "repos", "me", "elfbuddy", "releases", "latest")
 S = {"updaterepo": "me/elfbuddy", "updatetoken": ""}
 
@@ -148,7 +148,7 @@ check("remote version", info["remote"], "9.9.9")
 check("download link", info["download_url"].endswith("/releases/latest"), True)
 check("notes carried", any("new tricks" in l for l in lines), True)
 check("a readable manifest means exactly ONE request", seen,
-      ["/me/elfbuddy/main/manifest.json"])
+      ["/me/elfbuddy/main/ElfBuddy/manifest.json"])
 
 print("  case: the popup path with no Windows and no Tk prints instead of raising")
 buf = []
@@ -189,6 +189,7 @@ check("no update invented", info["update_available"], None)
 check("no version guessed from html", info.get("remote", ""), "")
 
 print("  case: no manifest at all, but a release tag exists")
+print("      (all three candidate paths are tried before the release endpoint)")
 drop_manifest()
 if os.path.exists(RELEASE_FILE):
     os.remove(RELEASE_FILE)
