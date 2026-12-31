@@ -2,6 +2,14 @@
 
 ## 1.4.1
 - **dizzy** carried a SECOND elf hat beside the one he is wearing: an extra green cone with a
+
+- The update notice could cut its own sentence. `ElfBuddy 1.4.0` shows the first
+  400 characters of `release.notes` in the window and the first 300 in the log, and
+  the 1.4.1 notes were 449 long, so the window ended at "The Control panel still
+  checks t". Both now share one named `NOTICE_CHARS = 900`, and the notes were
+  rewritten to 321 characters - short enough that an ElfBuddy that is *already
+  installed*, with the old 400 limit, prints them whole, because the notice is
+  rendered by the copy you have, not by the copy you would download.
   red zigzag brim and its own bells, hanging out to the left of his head.
 - **lie** carried two leftovers: a whole hat lying on the floor at his left, and under it a
   third arm - a green sleeve ending in a round stump, no mitten, holding nothing, while both of

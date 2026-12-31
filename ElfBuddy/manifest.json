@@ -252,7 +252,8 @@
       ],
       "repository": "https://github.com/mcsklive/elf-buddy  (updaterepo prefilled in settings.txt)",
       "release": "https://github.com/mcsklive/elf-buddy/releases/tag/v1.4.1 - assets ElfBuddy-1.4.1.zip + ElfBuddy.exe",
-      "rate_limit": "api.github.com allows 60 unauthenticated requests per hour per IP; when it says 403 the log explains 'GitHub is rate limiting this network right now'. The manifest read is on raw.githubusercontent.com and is not affected."
+      "rate_limit": "api.github.com allows 60 unauthenticated requests per hour per IP; when it says 403 the log explains 'GitHub is rate limiting this network right now'. The manifest read is on raw.githubusercontent.com and is not affected.",
+      "notice_text": "the notice window and the log show up to 900 characters of release.notes; the notes themselves are kept under 400 so a build installed before that limit changed still prints them whole (321 characters here)"
     }
   },
   "exe_build": {
@@ -291,8 +292,8 @@
   },
   "release": {
     "version": "1.4.1",
-    "notes": "Two poses fixed: dizzy had a second elf hat beside the one he wears; lie had a hat on the floor and an extra arm beneath it. All of it was cut out of the artwork along its own die-cut outline - nothing was repainted and no pixel outside the cut changed, so the face is untouched, his scale is unchanged and the 8 px margin beside the outline matches every other pose. The Control panel still checks this repository once and never downloads anything.",
-    "notes_th": "1.4.1 แก้รูปสองท่า: dizzy มีหมวกเอลฟ์ใบที่สองข้างหัว, lie มีหมวกวางอยู่บนพื้นกับแขนเกินมาอีกหนึ่งข้าง ตัดออกตามขอบ die-cut ไม่มีการวาดทับ พิกเซลนอกเขตตัดเหมือนเดิมทั้งหมด แปลว่าหน้าของน้องไม่เปลี่ยนเลย ขนาดบนจอก็เท่าเดิม และความสามารถ Check GitHub ยังทำงานเหมือนเดิม (เตือนอย่างเดียว ไม่ดาวน์โหลด)",
+    "notes": "Two poses fixed: dizzy had a second elf hat beside the one he wears; lie had a hat on the floor plus an extra arm under it. All of it was cut out along the pose's own die-cut outline - nothing was repainted and no pixel outside the cut changed, so his face, his scale and the 8 px margin beside the outline are unchanged.",
+    "notes_th": "1.4.1 แก้รูปสองท่า: dizzy มีหมวกเอลฟ์ใบที่สองข้างหัว, lie มีหมวกวางอยู่บนพื้นกับแขนเกินมาอีกหนึ่งข้าง ตัดออกตามขอบ die-cut ของท่านั้น ไม่มีการวาดทับ พิกเซลนอกเขตตัดเหมือนเดิมทั้งหมด หน้าของน้องจึงไม่เปลี่ยน ขนาดบนจอก็เท่าเดิม",
     "asset": "ElfBuddy-1.4.1.zip",
     "asset_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.1/ElfBuddy-1.4.1.zip",
     "exe_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.1/ElfBuddy.exe",

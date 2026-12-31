@@ -51,6 +51,13 @@ GITHUB_MIN_GAP = 6 * 3600.0      # never ask GitHub more often than this, in sec
 GITHUB_ERR_GAP = 300.0           # ...and after a failure, cool down this long
 GITHUB_USER_AGENT = "ElfBuddy-update-check (pack v1.4.1)"   # no user data in it
 
+# How much of the release notes the update notice shows. This used to be 400 in the
+# window and 300 in the log, which cut the 1.4.1 note mid-word ("... still checks t"),
+# so it is now one named number, set generously: the window grows to fit its content.
+# Keep release notes in manifest.json under 400 characters anyway - an ElfBuddy that
+# is already installed has the old limit and shows this text with its own code.
+NOTICE_CHARS = 900
+
 
 # --------------------------------------------------------------------------
 # settings.txt -- key names are kept identical to CursorBuddy's file wherever
@@ -675,7 +682,7 @@ def notify_update(buddy, info):
     url = info.get("url") or ""
     log("UPDATE AVAILABLE: " + head)
     if notes:
-        log("UPDATE AVAILABLE: " + notes.replace("\n", " / ")[:300])
+        log("UPDATE AVAILABLE: " + notes.replace("\n", " / ")[:NOTICE_CHARS])
     if buddy is not None:
         try:
             return _update_dialog(buddy, head, notes, url)
@@ -721,7 +728,7 @@ def _update_dialog(buddy, head, notes, url):
     tk.Label(fr, text=head, justify="left", anchor="w",
              font=("Segoe UI", 10, "bold")).pack(fill="x")
     if notes:
-        tk.Label(fr, text=notes[:400], justify="left", anchor="w", wraplength=430,
+        tk.Label(fr, text=notes[:NOTICE_CHARS], justify="left", anchor="w", wraplength=430,
                  fg="#3a3a44").pack(fill="x", pady=(8, 0))
     if url:
         tk.Label(fr, text=url, justify="left", anchor="w", fg="#10497a",
@@ -821,7 +828,7 @@ def check_github(settings=None, buddy=None, force=False, notify=False, quiet=Fal
                                  "this is the latest version" if cmpv == 0 else
                                  "your copy is newer than the repository"))
         if notes:
-            out.append("GITHUB: " + notes.replace("\n", " / ")[:300])
+            out.append("GITHUB: " + notes.replace("\n", " / ")[:NOTICE_CHARS])
             info["notes"] = notes        # the notice window shows it, not just the log
         if asset:
             info["asset"] = asset

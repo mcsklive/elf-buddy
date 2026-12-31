@@ -840,6 +840,28 @@ check("the README tells the user about the fix, in both languages",
        "หมวกเอลฟ์" in open(os.path.join(PACK, "README.txt"), encoding="utf-8").read()],
       [True, True])
 
+# ---------------------------------------------------------------- the notice window
+# Proven by installing 1.4.0 and pointing it at the published repository: its notice window
+# showed notes[:400] and its log showed notes[:300], so a 449-character release note printed
+# "... The Control panel still checks t" and stopped mid-word. This build may show more, but
+# the NOTES have to fit what an already-installed copy will render - the window is drawn by
+# the copy you have, not by the copy you would download.
+NOTICE_LIMIT = 400          # what ElfBuddy 1.4.0 cuts the notice text at
+all_notes = {"release.notes": manifest["release"]["notes"],
+             "release.notes_th": manifest["release"]["notes_th"]}
+all_notes.update(dict(("release_notes[%s]" % k, str(v))
+                      for k, v in manifest["release_notes"].items()))
+check("every release note fits what a 1.4.0 build will show",
+      dict((k, len(v)) for k, v in all_notes.items() if len(v) > NOTICE_LIMIT), {})
+check("this build's own limit is the named constant, not a stray number",
+      [eb.NOTICE_CHARS, "[:400]" in src_txt, '" / ")[:300]' in src_txt],
+      [900, False, False])
+check("and the manifest documents how much of the note the notice shows",
+      manifest["update_check"]["github"]["notice_text"].startswith(
+          "the notice window and the log show up to 900 characters"), True)
+check("the shortened note still names both fixed poses",
+      all(tag in manifest["release"]["notes"] for tag in ("dizzy", "lie")), True)
+
 print()
 if fails:
     print("FAILED %d:" % len(fails))

@@ -1,86 +1,82 @@
-# Session state — ElfBuddy 1.4.1 (2026-12-31 ~10:40 UTC)
+# Session state — v1.4.1 published
 
-## Status: artwork fixes for two poses, rebuilt to the pack's own framing rule. Ready to publish.
+Last written 2026-12-31, after the release went up and was read back from GitHub.
 
-What the user flagged, in order:
+## What is live right now
 
-1. `dizzy` and `lie` each showed a **second elf hat** (arrows on the contact sheet).
-2. After that was cut: **`lie` had an extra arm** and **`dizzy`'s outline touched the edge of
-   the picture** ("รูปบนขอบภาพแหว่ง รูปล่างมีแขนเกินมา").
+| | |
+|---|---|
+| tag / release | `v1.4.1` → commit `HEAD` of `main` (see `git log -1`), release id **505235712**, published, not a draft |
+| page | https://github.com/mcsklive/elf-buddy/releases/tag/v1.4.1 |
+| assets | `ElfBuddy-1.4.1.zip` 21,310,803 B `8075f3455d71f36954f6cd08aaa1c32c67394c2f2c6178a992eea96c60f1b156` · `ElfBuddy.exe` 18,082,816 B `a378b352db0e555999027fae421f2d8e889fac728e0ba23bf82562d808a1dcf5` · `pose-fix-before-after.png` 588,301 B |
+| Drive | same bytes: zip `1m9Vcfs-sorGhM25RV-ioZYDcCAyT-PBb`, exe `1nY8yiLoWwfMes9j6rsWeKN3hE-6aN9b9`, folder `1HBfzOIQKgjO31Q05fNW2-K2fisEnqDIf` |
+| previous | `v1.4.0` release 505066330 stays published and untouched |
 
-Both were real. The first pass cut only the hats and cropped the result to the content box,
-which threw away the margin every other pose has - that is what looked "cut off at the edge".
+Both Drive files were overwritten **in place** (same IDs, so every link people already have keeps
+working), then downloaded back and hashed: identical to the release-page digests.
 
-## The pose files now
+## What 1.4.1 is
 
-| | 1.4.0 | 1.4.1 | margin t/b/l/r | scale | pieces cut | px cut | outline rebuilt |
-|---|---|---|---|---|---|---|---|
-| `dizzy.png` | 369x430 | **270x430** | 2/1/8/8 | 430/976 = 0.4406 | 6 | 77,750 (17.8 %) | 4,618 px |
-| `lie.png` | 407x430 | **305x430** | 1/28/8/8 | 430/956 = 0.4498 | 5 | 96,610 (22.5 %) | 7,640 px |
+Two artwork fixes, plus the paperwork that proves them:
 
-In `lie` the five pieces are the cone, the red zigzag brim, the bell, the pale sheen - and the
-extra arm (region found by bounding box, not id: re-labelling moves ids). In `dizzy`: two cones,
-the brim, a brim spike and two bells.
+- `dizzy` lost a second elf hat beside the one he wears (6 die-cut pieces, 77,750 px).
+- `lie` lost a hat lying on the floor **and an extra arm** under it (5 pieces, 96,610 px).
+- Cut from the masters with `pose_fix.py` — never painted over. `alpha == 255` minus
+  `dilate(removed, 8)` equals the old file's `alpha == 255` minus `dilate(kept, 8)` on all
+  **336,365 / 307,039** opaque pixels, so not one pixel outside the cut changed.
+- **Framing rule** (this is what the first cut got wrong): a pose file is its master scaled to
+  430 px tall with the aspect kept, **never cropped to the content box**; the pack's own die-cut
+  margin is 8 px left/right. `width == round(master_w * 430 / master_h)` holds **10 out of 10** on
+  the untouched poses, so `dizzy` is 270×430 and `lie` 305×430 — narrower, not smaller.
+- `manifest.json` no longer carries hashes of the archives that contain it (impossible, and wrong
+  in every shipped copy of 1.4.0). Digests live only on the release page.
+- The update notice: `ElfBuddy 1.4.0` renders the note with its own code, which shows `notes[:400]`,
+  and the 1.4.1 note was 449 characters — the window stopped mid-word. `NOTICE_CHARS = 900` is now
+  one named constant shared by the window and both log lines, and `release.notes` is 321 characters,
+  short enough for a build that is already installed. `tests_elfbuddy.py` refuses a longer note.
 
-## The framing rule, finally measured instead of guessed
+## Reproducing the files
 
-A shipped pose file is its master canvas **scaled to 430 px tall, aspect kept, never trimmed**.
-Evidence: `round(master_w * 430 / master_h)` equals the shipped width for **10 of 10** untouched
-poses, and 11 of 12 files carry exactly 8 px of transparent margin left and right (`sleep.png`
-10 px). `verify_recipe()` in `apply_pose_fix.py` checks this on every run.
+```bash
+cd /home/user
+python3 work/apply_pose_fix.py            # masters -> the two fixed poses + sheet.png (asserts)
+python3 work/version_bump_141.py          # 1.4.0 -> 1.4.1 text, manifest records, framing block
+python3 work/fit_notice_141.py            # NOTICE_CHARS + notes that fit a shipped 1.4.0 window
+cd output/pack
+bash exe/build_exe.sh && cp exe/dist/ElfBuddy.exe ElfBuddy/ElfBuddy.exe
+python3 build_pack.py && python3 tests_elfbuddy.py && python3 github_probe.py
+```
 
-An earlier note in this file claimed "the shipped poses were NOT trim -> scale -> harden" - that
-was right about the trim (trimming is wrong) and the reason is now known: no trim at all.
+`build_exe.sh` needs the pruned Windows runtime at `/tmp/rt/python` (tmpfs, it can disappear). If
+it is gone, carve it out of the shipped exe: gzip member at offset **1960928**, `app/` holds the
+pack, `runtime/` holds CPython — use `zlib.decompressobj(16+zlib.MAX_WBITS)` on the bytes from that
+offset, because the Go binary continues after the member and plain `gzip.decompress` then calls the
+stream "not a gzipped file". Do **not** re-download python-build-standalone (403 here).
 
-## The cut never touches his face
+## Verified on the shipping bytes
 
-`pose_fix.py` refuses to write unless: no un-picked colour piece is touched; 0 px of the face
-region falls inside the cut (88,412 px dizzy, 92,640 px lie); and every opaque pixel outside the
-cut is byte-identical (336,365 px dizzy / 307,039 px lie checked, 0 changed). Both files were
-then judged on a red background - the paper colour is white, so white-on-white hides leftovers.
+`tests_elfbuddy.py` **446 ok** (was 393 in 1.4.0), `github_probe.py` 53 ok, `exe/test_launcher.sh`
+15 ok, `build_pack.py` 28 entries, `check_sizes.py` all six presets, and the exe payload read back
+out of the binary hashes the same as the files in this repository.
 
-Reproducibility: `apply_pose_fix.py` was run from `/var/tmp` as well as the workspace; the poses
-and `sheet.png` came out byte-identical, and the payload inside `ElfBuddy.exe` (gzip at offset
-1,960,928) hashes the same as the files on disk.
+The 1.4.0 → 1.4.1 notice was run for real: a `v1.4.0` checkout in a scratch folder, pointed at this
+repository, logged `manifest says 1.4.1, you are running 1.4.0`, wrote `notified: 1.4.1` so it will
+not nag twice, exited **2**, and drew the window beside the elf under Xvfb.
 
-## manifest.json
+## Still not verified
 
-- `version` 1.4.1; `art_fix` record for both fixed poses (with `margin_after`, `outline_rebuilt_px`
-  and a `yellow_blob_counting` rule so the numbers are reproducible); new top-level `framing` block.
-- No `sha256` / `size_bytes` anywhere: a manifest inside a zip cannot record that zip's hash.
-  The 1.4.0 manifest promised `b9be07685743789c` for a zip that published as `034f40635c6fae15`.
-  Digests are printed only on the release page. A test walks the JSON for 64-char hex strings.
+A physical Windows machine: double-clicking `ElfBuddy.exe`, SmartScreen, the right/middle-button
+poses (`GetAsyncKeyState`). Also unmeasured and accepted: `lie.png` now has 28 px of empty canvas
+below him (the hat and its bells were the lowest thing in the frame), so he sits slightly high —
+the user chose to publish as-is.
 
-## Checks run (all green, on the files that ship)
+`work/publish_141.sh` republishes idempotently: it asserts the release page's digests match the
+files on disk, moves `main` and the tag only if they differ, replaces an asset only if its size
+differs, then downloads everything back and compares. The PAT is read from `GH_TOKEN` (env only)
+and passed to git through `work/git_askpass.sh`, never put in a URL or a file.
 
-- `python3 tests_elfbuddy.py` -> **ALL CHECKS PASSED, 442 ok** (393 in 1.4.0, +49).
-  New: the margin rule for all twelve poses, and the two fixed PNGs re-measured against `art_fix`.
-  Negative control: fed the 1.4.0 art, both pose checks fire (369 vs 270, 5 yellow vs 3).
-- `python3 github_probe.py` -> **GITHUB UPDATE PROBE PASSED, 53 ok**.
-- `./exe/test_launcher.sh` -> **LAUNCHER TESTS PASSED, 15 ok**.
-- `python3 build_pack.py` -> 28 entries, zip == folder byte for byte.
-
-## Artifacts (1.4.1, not yet published)
-
-- `output/pack/ElfBuddy/ElfBuddy.exe` 18,082,304 B, sha256 `b58bbdd6c84ec32d…`
-- `output/pack/ElfBuddy.zip` 21,310,176 B, sha256 `28e4deb95325a58f…`
-- `work/release_141_preview.png` 1,280x1,052, 588,301 B - the release asset `pose-fix-before-after.png`
-- `work/release_141_body.md` - the release page text, with the two digests above
-- commit + tag: local only. Nothing is pushed; the PAT from 1.4.0 was revoked and deleted.
-  Publish with `GH_TOKEN=… bash work/publish_141.sh` (checks the page against the files, pushes
-  `main` + `v1.4.1`, uploads three assets, publishes, reads it back), then overwrite both Drive
-  files: zip `1m9Vcfs-sorGhM25RV-ioZYDcCAyT-PBb`, exe `1nY8yiLoWwfMes9j6rsWeKN3hE-6aN9b9`.
-
-## Still unverified (tell the user, do not assert)
-
-- Real Windows: double-clicking `ElfBuddy.exe`, SmartScreen, the right-drag / double-click tricks.
-- The 1.4.1 update notice, which can only be exercised from an installed 1.4.0 once v1.4.1 is on
-  the repository.
-- Repository description / homepage / topics: PATCH returns 403 (token lacks Administration).
-- `.github/workflows/` is gitignored: the token has no Workflows scope, so a workflow push 422s.
-  The file is kept outside the repo at `../ci/elf-buddy-ci.yml`.
-
-## Next possible steps (only if the user asks)
-
-- Publish, then run the 1.4.0 -> 1.4.1 notice check end to end.
-- Windows log feedback; more gestures on the same Jiggle hysteresis.
+**Ask the user to revoke the PAT used for this publication** — it is a fine-grained token with
+contents+pull+push+administration and it was pasted into this chat. It cannot set the repository's
+description, homepage or topics (PATCH returns 403 "Resource not accessible by personal access
+token"), so those fields are still empty on purpose; granting *Administration: read and write*
+would allow it.
