@@ -1,6 +1,6 @@
 {
   "pack": "ElfBuddy",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "layout_modeled_on": "CursorBuddy.zip (Google Drive: New cursor / CursorBuddy.zip, 200,602 bytes)",
   "artwork_source": "poses generated from uploads/IMG_7589.gif after the black background was keyed out",
   "renderer": "raster PNG (Tk 8.6 PhotoImage) -- CursorBuddy instead draws vectors from hex palettes baked into the exe",
@@ -88,14 +88,70 @@
       "trigger": "pointer reversed direction 5 or more times within 0.9 s, or 3+ times with 260 px of travel",
       "cursorbuddy_equivalent": "shake the mouse hard, he gets dizzy",
       "source_image": "pose_09_dizzy_transparent.png",
-      "status": "direct"
+      "status": "direct",
+      "art_fix": {
+        "what": "a second elf hat was drawn beside his head (two green cones, red zigzag brim, two bells)",
+        "how": "cut out of the artwork along the die-cut outlines; nothing was repainted and no pixel outside the cut changed",
+        "pieces_removed": 6,
+        "pixels_cut": 77750,
+        "outline_rebuilt_px": 4618,
+        "canvas_before": [
+          369,
+          430
+        ],
+        "canvas_after": [
+          270,
+          430
+        ],
+        "yellow_blobs_before": 5,
+        "yellow_blobs_after": 3,
+        "face_pixels": 88412,
+        "face_pixels_inside_cut": 0,
+        "opaque_pixels_compared_outside_cut": 336365,
+        "pixels_changed_outside_cut": 0,
+        "margin_after": {
+          "top": 2,
+          "bottom": 1,
+          "left": 8,
+          "right": 8
+        },
+        "yellow_blob_counting": "counted in the shipped file: connected runs of at least 150 pixels with r>200, g>170, b<120 and alpha exactly 255. The hat bell and the candy-cane stripes are the yellow parts, so one piece is one separate yellow lump."
+      }
     },
     "lie": {
       "file": "lie.png",
       "trigger": "idle stage two, before sleep",
       "cursorbuddy_equivalent": "idle: lies down",
       "source_image": "pose_10_lie_transparent.png",
-      "status": "direct"
+      "status": "direct",
+      "art_fix": {
+        "what": "two things at his left: a whole second elf hat lying on the floor (green cone, red zigzag brim, bell at the tip), and under it a third arm - a green sleeve ending in a round stump with no mitten and nothing to hold, while both of his real arms already run to the mittens clasped at his chest",
+        "how": "cut out of the artwork along the die-cut outlines; nothing was repainted and no pixel outside the cut changed",
+        "pieces_removed": 5,
+        "pixels_cut": 96610,
+        "outline_rebuilt_px": 7640,
+        "canvas_before": [
+          407,
+          430
+        ],
+        "canvas_after": [
+          305,
+          430
+        ],
+        "yellow_blobs_before": 3,
+        "yellow_blobs_after": 2,
+        "face_pixels": 92640,
+        "face_pixels_inside_cut": 0,
+        "opaque_pixels_compared_outside_cut": 307039,
+        "pixels_changed_outside_cut": 0,
+        "margin_after": {
+          "top": 1,
+          "bottom": 28,
+          "left": 8,
+          "right": 8
+        },
+        "yellow_blob_counting": "counted in the shipped file: connected runs of at least 150 pixels with r>200, g>170, b<120 and alpha exactly 255. The hat bell and the candy-cane stripes are the yellow parts, so one piece is one separate yellow lump."
+      }
     }
   },
   "states_waiting_for_art": {},
@@ -184,7 +240,7 @@
         "updateref": "branch or tag to read, default main"
       },
       "headers_sent": {
-        "User-Agent": "ElfBuddy-update-check (pack v1.4.0)",
+        "User-Agent": "ElfBuddy-update-check (pack v1.4.1)",
         "Accept": "application/vnd.github+json"
       },
       "tested_by": "github_probe.py (a local HTTP server plays the repository: newer, equal, older, not json, missing, tag fallback, throttled, repeated, unreachable, unset) and a live call to api.github.com",
@@ -195,7 +251,7 @@
         "app/manifest.json"
       ],
       "repository": "https://github.com/mcsklive/elf-buddy  (updaterepo prefilled in settings.txt)",
-      "release": "https://github.com/mcsklive/elf-buddy/releases/tag/v1.4.0 - assets ElfBuddy-1.4.0.zip + ElfBuddy.exe",
+      "release": "https://github.com/mcsklive/elf-buddy/releases/tag/v1.4.1 - assets ElfBuddy-1.4.1.zip + ElfBuddy.exe",
       "rate_limit": "api.github.com allows 60 unauthenticated requests per hour per IP; when it says 403 the log explains 'GitHub is rate limiting this network right now'. The manifest read is on raw.githubusercontent.com and is not affected."
     }
   },
@@ -210,12 +266,10 @@
     "restart": "ElfBuddy.exe is watched, so replacing it shows up in the log and asks for a restart (the running code is the old build)",
     "no_install": "nothing has to be installed and no PATH change is made; the bundled python is only used by this exe",
     "signed": "no - the exe is unsigned, so Windows SmartScreen may warn on first run (More info, Run)",
-    "size_bytes": 18215424,
-    "sha256": "49d8db5f0c9a4f69921b26b6c32f565cb8066076cf12814e5097950fae225207",
     "format": "PE32+ executable (GUI) x86-64, built by cross-compiling with Go, never executed on a Windows machine by the author",
     "sources_in_the_pack": "the launcher lives in exe/ (launcher.go, build_exe.sh, test_launcher.sh)",
-    "self_reference_note": "size_bytes and sha256 describe ElfBuddy.exe standing next to this file. The copy of manifest.json packed inside the exe is the build-time one and cannot carry the hash of the file that contains it, so this folder copy is the authoritative one. Only these bookkeeping fields differ; ElfBuddy.py, README.txt, settings.txt, run.bat and every pose inside the exe are byte-identical to the copies in this folder (verified by hash).",
-    "contains": "ElfBuddy 1.4.0 pack (27 files) + trimmed CPython 3.12 with Tk"
+    "self_reference_note": "This file used to carry sha256 and size_bytes for ElfBuddy.exe, and they were wrong in every shipped copy: manifest.json is packed INSIDE the exe, so writing the correct value changes the file whose value it records. Measured on 1.4.0 - the manifest said b9be07685743789c, the zip that was actually published hashed to 034f40635c6fae15, and rebuilding with the corrected manifest moved it again to 0311a44efdf0823e. The authoritative hashes for both files are printed on the release page, which is outside them, and nowhere else.",
+    "contains": "ElfBuddy 1.4.1 pack (27 files) + trimmed CPython 3.12 with Tk"
   },
   "detection": {
     "poll_ms": 30,
@@ -232,16 +286,22 @@
   },
   "release_notes": {
     "1.4.0": "GitHub update check: the app asks the repository whether a newer version exists and tells the user. Nothing is downloaded; updatecheck=off turns it off.",
-    "1.3.0": "mouse sway -> nuzzle, hard shake -> dizzy, hold still -> gift became real triggers; fixed a bob that walked the buddy out of his own frame; README/manifest rewritten to match what the code actually does."
+    "1.3.0": "mouse sway -> nuzzle, hard shake -> dizzy, hold still -> gift became real triggers; fixed a bob that walked the buddy out of his own frame; README/manifest rewritten to match what the code actually does.",
+    "1.4.1": "artwork fixes: dizzy lost a duplicate elf hat, lie lost a hat on the floor and an extra arm; self-referential sha256 fields removed from manifest.json, hashes now published only on the release page"
   },
   "release": {
-    "version": "1.4.0",
-    "notes": "Check GitHub inside the app: it asks this repository once, and if the version here is newer it shows a notice with an Open-the-download-page button. Nothing is ever downloaded - and updatecheck=off switches the request off entirely.",
-    "notes_th": "กด Check GitHub ในแอปได้ มันจะถาม repo ครั้งเดียว ถ้าเวอร์ชันใน repo ใหม่กว่าจะมีหน้าต่างเด้งข้างตัวน้องพร้อมปุ่มไปหน้าดาวน์โหลด โปรแกรมไม่ดาวน์โหลดไฟล์เอง และตั้ง updatecheck=off เพื่อปิดไม่ให้ต่อเน็ตเลยก็ได้",
-    "asset": "ElfBuddy-1.4.0.zip",
-    "asset_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.0/ElfBuddy-1.4.0.zip",
-    "exe_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.0/ElfBuddy.exe",
-    "sha256_zip": "b9be07685743789c725496d7630e3153ab7564e8de3303ed11afce8cab09a81f",
-    "sha256_exe": "49d8db5f0c9a4f69921b26b6c32f565cb8066076cf12814e5097950fae225207"
+    "version": "1.4.1",
+    "notes": "Two poses fixed: dizzy had a second elf hat beside the one he wears; lie had a hat on the floor and an extra arm beneath it. All of it was cut out of the artwork along its own die-cut outline - nothing was repainted and no pixel outside the cut changed, so the face is untouched, his scale is unchanged and the 8 px margin beside the outline matches every other pose. The Control panel still checks this repository once and never downloads anything.",
+    "notes_th": "1.4.1 แก้รูปสองท่า: dizzy มีหมวกเอลฟ์ใบที่สองข้างหัว, lie มีหมวกวางอยู่บนพื้นกับแขนเกินมาอีกหนึ่งข้าง ตัดออกตามขอบ die-cut ไม่มีการวาดทับ พิกเซลนอกเขตตัดเหมือนเดิมทั้งหมด แปลว่าหน้าของน้องไม่เปลี่ยนเลย ขนาดบนจอก็เท่าเดิม และความสามารถ Check GitHub ยังทำงานเหมือนเดิม (เตือนอย่างเดียว ไม่ดาวน์โหลด)",
+    "asset": "ElfBuddy-1.4.1.zip",
+    "asset_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.1/ElfBuddy-1.4.1.zip",
+    "exe_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.1/ElfBuddy.exe",
+    "hashes": "not stored in the pack - see the release page for this version. A zip cannot carry the hash of itself, and this file is inside the zip."
+  },
+  "framing": {
+    "rule": "a pose file is its master artwork scaled to 430 px tall, aspect kept, never cropped to the content box - verified against all ten poses nobody touched in this release: round(master_width * 430 / master_height) equals the shipped width ten times out of ten",
+    "margin": "what that leaves is the margin the die-cut needs: 8 px of transparent air on the left and right of every file, 1 to 10 px top and bottom",
+    "why_it_matters": "crop to the content box instead and the outline touches the edge of the frame, which reads as a picture that has been cut off",
+    "checked_by": "tests_elfbuddy.py, 'every pose keeps the die-cut clear of its own frame'"
   }
 }

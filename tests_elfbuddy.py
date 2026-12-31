@@ -710,6 +710,136 @@ for f in ("ElfBuddy.py", "run.bat", "README.txt", "settings.txt",
           "manifest.json", "sheet.png"):
     check("ElfBuddy/%s present" % f, os.path.exists(os.path.join(PACK, f)), True)
 
+# --------------------------------------------------------------------------------------
+# 1.4.1: dizzy and lie each shipped with a SECOND elf hat glued beside the one he wears.
+# The duplicate was cut out of the artwork. These checks re-measure the files on disk and
+# compare them with the numbers written into manifest.json, so the pack cannot quietly
+# drift away from its own artwork notes: if a hat comes back, the canvas width and the
+# yellow-blob count move and this fires. It deliberately does NOT re-assert that the face
+# is untouched - that is proved at build time by pose_fix.py, shipped in this repository; the masters are not
+# shipped, so nothing inside the pack could check it.
+print("the pose fix, measured against the notes in manifest.json")
+
+
+def yellow_pieces(path, min_area=150):
+    """Separate yellow lumps in a pose file (bell, candy-cane stripes)."""
+    a = np.asarray(Image.open(path).convert("RGBA"))
+    m = (a[:, :, 0] > 200) & (a[:, :, 1] > 170) & (a[:, :, 2] < 120) & (a[:, :, 3] == 255)
+    lab = np.full(m.shape, -1, np.int32)
+    nxt, sizes = 0, []
+    for y in range(m.shape[0]):
+        for x in range(m.shape[1]):
+            if m[y, x] and lab[y, x] < 0:
+                stack, n = [(y, x)], 0
+                lab[y, x] = nxt
+                while stack:
+                    cy, cx = stack.pop()
+                    n += 1
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        yy, xx = cy + dy, cx + dx
+                        if (0 <= yy < m.shape[0] and 0 <= xx < m.shape[1]
+                                and m[yy, xx] and lab[yy, xx] < 0):
+                            lab[yy, xx] = nxt
+                            stack.append((yy, xx))
+                sizes.append(n)
+                nxt += 1
+    return sorted([s for s in sizes if s >= min_area], reverse=True)
+
+
+def margins(path):
+    """Transparent px between the die-cut and the edge of the canvas: top, bottom, left, right."""
+    a = np.asarray(Image.open(path).convert("RGBA"))[:, :, 3] > 0
+    ys, xs = np.where(a)
+    return (int(ys.min()), int(a.shape[0] - 1 - ys.max()),
+            int(xs.min()), int(a.shape[1] - 1 - xs.max()))
+
+
+# The rule the ten untouched poses were built with, measured here rather than remembered:
+# the shipped file is the master canvas scaled to 430 px tall, and the master's own margin
+# survives as 8 px of transparent air beside the die-cut. The first rebuild of the fixed
+# poses cropped to the content box and lost that air, which is what made the outline look
+# cut off at the edge of the picture.
+print("every pose keeps the die-cut clear of its own frame")
+side = {}
+for f in sorted(os.listdir(os.path.join(PACK, "poses"))):
+    t, b, l, r = margins(os.path.join(PACK, "poses", f))
+    tag = f[:-4]
+    side[tag] = (l, r)
+    check("%-6s has air beside the die-cut (l=%d r=%d t=%d b=%d)" % (tag, l, r, t, b),
+          min(l, r) >= 6 and min(t, b) >= 1, True)
+check("the margin is the pack's own 8 px on every pose but sleep",
+      sorted({v for k, v in side.items() if k != "sleep"}), [(8, 8)])
+
+for tag in ("dizzy", "lie"):
+    rec = manifest["poses"].get(tag, {}).get("art_fix")
+    check("%s carries an artwork note in the manifest" % tag, bool(rec), True)
+    png = os.path.join(PACK, "poses", tag + ".png")
+    pieces = yellow_pieces(png)
+    with Image.open(png) as im:
+        check("%s canvas is the size the note claims" % tag,
+              [im.width, im.height], list(rec["canvas_after"]))
+        check("%s is still 430 px tall like every pose" % tag, im.height, 430)
+    check("%s has %d yellow pieces, as the note says" % (tag, rec["yellow_blobs_after"]),
+          len(pieces), rec["yellow_blobs_after"])
+    check("%s has fewer yellow pieces than the broken file had" % tag,
+          len(pieces) < rec["yellow_blobs_before"], True)
+    # a whole stray hat left behind would show up as a big yellow bell
+    check("%s: largest yellow lump is only a bell (%d px)" % (tag, pieces[0]),
+          pieces[0] < 900, True)
+    check("%s: the note records the cut avoiding his face" % tag,
+          rec["face_pixels_inside_cut"], 0)
+    check("%s: the note says the art was cut, not repainted" % tag,
+          "nothing was repainted" in rec["how"], True)
+    check("%s: the note is bilingual" % tag, len(rec["yellow_blob_counting"]) > 40, True)
+
+print("no file carries a hash of itself")
+
+
+def hex_leaves(obj, path="manifest"):
+    """Every string in the manifest that looks like a sha256 digest."""
+    out = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out += hex_leaves(v, "%s.%s" % (path, k))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            out += hex_leaves(v, "%s[%d]" % (path, i))
+    elif isinstance(obj, str) and re.fullmatch(r"[0-9a-f]{64}", obj.strip()):
+        out.append(path)
+    return out
+
+
+check("the manifest stores no 64-char digest anywhere", hex_leaves(manifest), [])
+check("release.sha256_zip is gone", "sha256_zip" in manifest["release"], False)
+check("release.sha256_exe is gone", "sha256_exe" in manifest["release"], False)
+check("exe_build.sha256 is gone", "sha256" in manifest["exe_build"], False)
+check("exe_build.size_bytes is gone", "size_bytes" in manifest["exe_build"], False)
+check("...and the release block says where the hashes are instead",
+      "release page" in manifest["release"]["hashes"], True)
+check("...and explains why a zip cannot hold its own",
+      "cannot carry the hash of itself" in manifest["release"]["hashes"], True)
+check("...and the exe note tells the truth about 1.4.0",
+      "b9be07685743789c" in manifest["exe_build"]["self_reference_note"], True)
+check("the download links match the version that is shipped",
+      [manifest["release"]["asset"], manifest["release"]["asset_url"],
+       manifest["release"]["exe_url"]],
+      ["ElfBuddy-%s.zip" % eb.VERSION,
+       "https://github.com/mcsklive/elf-buddy/releases/download/v%s/ElfBuddy-%s.zip"
+       % (eb.VERSION, eb.VERSION),
+       "https://github.com/mcsklive/elf-buddy/releases/download/v%s/ElfBuddy.exe"
+       % eb.VERSION])
+check("the User-Agent the app sends matches the version too",
+      manifest["update_check"]["github"]["headers_sent"]["User-Agent"],
+      "ElfBuddy-update-check (pack v%s)" % eb.VERSION)
+check("both fixed poses are mentioned in the release notes",
+      all(tag in manifest["release"]["notes"] for tag in ("dizzy", "lie")), True)
+check("and in Thai", all(tag in manifest["release"]["notes_th"] for tag in ("dizzy", "lie")),
+      True)
+check("the README tells the user about the fix, in both languages",
+      [manifest["version"] in open(os.path.join(PACK, "README.txt"), encoding="utf-8").read(),
+       "หมวกเอลฟ์" in open(os.path.join(PACK, "README.txt"), encoding="utf-8").read()],
+      [True, True])
+
 print()
 if fails:
     print("FAILED %d:" % len(fails))

@@ -39,7 +39,7 @@ PID_PATH = os.path.join(HERE, "elfbuddy.pid")
 LOG_PATH = os.path.join(HERE, "elfbuddy.log")
 STATE_PATH = os.path.join(HERE, "elfbuddy_state.json")
 GITHUB_STATE_PATH = os.path.join(HERE, "elfbuddy_github.json")
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 WATCH_MS = 3000                  # how often the panel re-checks the pack files
 LOG_MAX_LINES = 400              # in-memory tail shown by the panel
 LOG_MAX_BYTES = 120000           # elfbuddy.log is trimmed when it passes this
@@ -49,7 +49,7 @@ GITHUB_RAW = "https://raw.githubusercontent.com"
 GITHUB_TIMEOUT = 6.0             # seconds; a dead network must not freeze the buddy
 GITHUB_MIN_GAP = 6 * 3600.0      # never ask GitHub more often than this, in seconds
 GITHUB_ERR_GAP = 300.0           # ...and after a failure, cool down this long
-GITHUB_USER_AGENT = "ElfBuddy-update-check (pack v1.4.0)"   # no user data in it
+GITHUB_USER_AGENT = "ElfBuddy-update-check (pack v1.4.1)"   # no user data in it
 
 
 # --------------------------------------------------------------------------

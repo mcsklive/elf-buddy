@@ -15,6 +15,13 @@ A little elf that runs after your mouse, built from pose images instead of drawn
         ElfBuddy.py      ตัวโปรแกรม
         settings.txt     ค่าที่ตั้งไว้ รูปแบบ key=value เหมือนของ CursorBuddy
         poses/           รูปท่าทางของน้อง ไฟล์ละท่า โปร่งใส (สูง 430 px ทุกไฟล์)
+                         1.4.1 แก้รูปสองท่า: dizzy มีหมวกเอลฟ์ใบที่สองโผล่มาข้างหัว และที่ lie
+                         มีทั้งหมวกที่วางอยู่บนพื้นกับแขนเกินมาอีกหนึ่งข้าง
+                         (ปลอกแขนสีเขียวที่ปลายม้วนกลม ไม่มีถุงมือ และไม่ถืออะไร
+                         ทั้งที่มือจริงทั้งสองข้างของเขากอดอยู่ข้างหน้าแล้ว) ตัดออกทั้งหมด
+                         ตามขอบ die-cut ของมัน ไม่มีการวาดทับ พิกเซลนอกเขตตัดเหมือนเดิมทุกตัว
+                         หน้าของน้องจึงเหมือนเดิม 100% และการวางภาพในกรอบยังเหมือนท่าอื่น (เว้น
+                         8 px รอบขอบ)
         sheet.png        ตารางท่าทางทั้งหมด 1 แผ่น (เท่ากับ --sheet ของ CursorBuddy)
         pointers.png     ตารางรูปเมาส์ทั้ง 4 แบบ (ดูก่อนตั้งจริง)
         manifest.json    ตารางเทียบว่าท่าไหนผูกกับทริกเกอร์ไหน
@@ -245,6 +252,14 @@ Folder layout (same slots as CursorBuddy, minus the .exe)
         ElfBuddy.py      the program
         settings.txt     settings, same key=value shape as CursorBuddy's
         poses/           the character poses, transparent, every file 430 px tall
+                         1.4.1 fixes two poses: dizzy carried a SECOND elf hat beside the one he
+                         is wearing, and lie carried a hat lying on the floor plus an extra arm
+                         under it (a green sleeve ending in a round stump, no mitten, holding
+                         nothing, while both of his real arms already run to the mittens at his
+                         chest). Everything was cut out along its own die-cut outline - nothing
+                         was repainted and every pixel outside the cut is byte-identical, so his
+                         face is exactly as shipped before. Each file keeps the pack's 8 px of
+                         transparent margin beside the die-cut, and his scale is unchanged.
         sheet.png        every pose on one sheet (the equivalent of --sheet)
         pointers.png     the four elf mouse pointers, drawn big so you can see them
         manifest.json    which pose is wired to which trigger
@@ -375,9 +390,9 @@ settings.txt controls it:
     updatecheck=panel           only when you press the button
     updatecheck=off             no request, ever - this switches the one network feature off
     updatetoken=                leave empty for a public repository
-    updateref=main              which branch or tag to read (a tag like v1.4.0 works too)
+    updateref=main              which branch or tag to read (a tag like v1.4.1 works too)
 What leaves the machine: one HTTPS GET to github.com / raw.githubusercontent.com with the
-header User-Agent: ElfBuddy-update-check (pack v1.4.0). No user name, no machine name, no settings,
+header User-Agent: ElfBuddy-update-check (pack v1.4.1). No user name, no machine name, no settings,
 no file list, no statistics, and no other address is ever contacted. It never downloads a
 file: updating is still you copying new files over the old ones and pressing Check for update.
 The check is remembered in elfbuddy_github.json (when, which repo, which version, and which

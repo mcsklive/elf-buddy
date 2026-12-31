@@ -7,7 +7,7 @@ draws its characters from vector geometry inside the executable, so it has no wa
 picture of a new one; this pack keeps the packaging and the behaviour and swaps the drawing
 code for PNG poses in `ElfBuddy/poses/`.
 
-Version **1.4.0**. Single file `ElfBuddy.exe` (~18 MB) needs no Python install.
+Version **1.4.1**. Single file `ElfBuddy.exe` (~18 MB) needs no Python install.
 
 | | |
 |---|---|
