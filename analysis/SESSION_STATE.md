@@ -75,8 +75,38 @@ files on disk, moves `main` and the tag only if they differ, replaces an asset o
 differs, then downloads everything back and compares. The PAT is read from `GH_TOKEN` (env only)
 and passed to git through `work/git_askpass.sh`, never put in a URL or a file.
 
-**Ask the user to revoke the PAT used for this publication** — it is a fine-grained token with
-contents+pull+push+administration and it was pasted into this chat. It cannot set the repository's
-description, homepage or topics (PATCH returns 403 "Resource not accessible by personal access
-token"), so those fields are still empty on purpose; granting *Administration: read and write*
-would allow it.
+## Repository About block
+
+Set on 2026-12-31 with `set_repo_meta.py` (repo root). Three things worth remembering:
+
+* a fine-grained PAT whose repo role is admin still needs **Repository permissions →
+  Administration: Read and write** to call `PATCH /repos/{owner}/{repo}`; without it the API says
+  403 *Resource not accessible by personal access token* while `permissions.admin` reads `true`.
+* `topics` is **not** a parameter of `PATCH /repos/{owner}/{repo}` - the call returns 200 and drops
+  it silently. Topics have their own endpoint, `PUT /repos/{owner}/{repo}/topics` with
+  `{"names": [...]}`, which replaces the whole list.
+* a fresh topic list takes a few seconds to show up on an **unauthenticated** GET, so read it back
+  twice before concluding the write failed.
+
+Live values, verified anonymously after the delay:
+
+```
+description  ElfBuddy — น้องเอลฟ์บนหน้าจอ Windows ... (250 chars, Thai + English)
+homepage     https://github.com/mcsklive/elf-buddy/releases/latest
+topics       christmas, desktop-companion, desktop-pet, elf, go, python,
+             single-file-exe, thai, tkinter, windows, windows-desktop
+```
+
+## Tokens
+
+Two PATs were pasted into the chat during this work. The user agreed to **revoke both** when
+finished. Nothing here stores a token: `GH_TOKEN` only, and `git_askpass.sh` answers git's prompt
+from that variable.
+
+## Deliberate history shape
+
+`main` may sit one or more **docs-only** commits ahead of the `v1.4.1` tag - `analysis/` and the
+root-level tools are not part of the shipped pack, and `ElfBuddy/manifest.json` (what
+`updatecheck` reads from `updateref=main`) is byte-identical on both, which is proven by running a
+1.4.1 install against the live repository and getting *"this is the latest version"* with exit
+code 0.
