@@ -26,4 +26,6 @@ updatecheck=startup
 #               in this file in plain text, so a private repo is not a good place for a machine
 #               you share with other people.
 updatetoken=
+# updateref = which branch or tag to read (main is the default; a tag like v1.4.0 works too)
+updateref=main
 updaterepo=mcsklive/elf-buddy

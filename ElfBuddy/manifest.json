@@ -163,9 +163,10 @@
       "panel": "off",
       "watch": "on",
       "logfile": "on",
-      "updaterepo": "",
+      "updaterepo": "mcsklive/elf-buddy",
       "updatecheck": "startup",
-      "updatetoken": ""
+      "updatetoken": "",
+      "updateref": "main"
     },
     "github": {
       "button": "Control panel > Check GitHub / ตรวจจาก GitHub (also right-click menu, also --check-github)",
@@ -179,10 +180,11 @@
       "settings": {
         "updaterepo": "owner/name or a full repo URL",
         "updatecheck": "startup | panel | off",
-        "updatetoken": "only for a private repository, stored in plain text"
+        "updatetoken": "only for a private repository, plain text",
+        "updateref": "branch or tag to read, default main"
       },
       "headers_sent": {
-        "User-Agent": "ElfBuddy-update-check/1",
+        "User-Agent": "ElfBuddy-update-check (pack v1.4.0)",
         "Accept": "application/vnd.github+json"
       },
       "tested_by": "github_probe.py (a local HTTP server plays the repository: newer, equal, older, not json, missing, tag fallback, throttled, repeated, unreachable, unset) and a live call to api.github.com",
@@ -208,8 +210,8 @@
     "restart": "ElfBuddy.exe is watched, so replacing it shows up in the log and asks for a restart (the running code is the old build)",
     "no_install": "nothing has to be installed and no PATH change is made; the bundled python is only used by this exe",
     "signed": "no - the exe is unsigned, so Windows SmartScreen may warn on first run (More info, Run)",
-    "size_bytes": 18214400,
-    "sha256": "649c68faf3d35a033e3f292c751e14fed2082e5ba953d7534ef8f6944d392503",
+    "size_bytes": 18215424,
+    "sha256": "49d8db5f0c9a4f69921b26b6c32f565cb8066076cf12814e5097950fae225207",
     "format": "PE32+ executable (GUI) x86-64, built by cross-compiling with Go, never executed on a Windows machine by the author",
     "sources_in_the_pack": "the launcher lives in exe/ (launcher.go, build_exe.sh, test_launcher.sh)",
     "self_reference_note": "size_bytes and sha256 describe ElfBuddy.exe standing next to this file. The copy of manifest.json packed inside the exe is the build-time one and cannot carry the hash of the file that contains it, so this folder copy is the authoritative one. Only these bookkeeping fields differ; ElfBuddy.py, README.txt, settings.txt, run.bat and every pose inside the exe are byte-identical to the copies in this folder (verified by hash).",

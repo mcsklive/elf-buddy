@@ -56,8 +56,12 @@ a reversal only registers after the pointer really turns around.
 ```ini
 updaterepo=mcsklive/elf-buddy   # already set in this pack; a full link works too
 updatecheck=startup             # startup | panel | off
+updateref=main                  # the branch or tag it reads (a tag like v1.4.0 works)
 updatetoken=                    # only needed for a private repository
 ```
+
+It reads `ElfBuddy/manifest.json` first, then `manifest.json` and `app/manifest.json` - so a
+fork that keeps the program at the root of the repository needs no configuration either.
 
 `updaterepo` ships pointing at this repository, so a fresh copy asks GitHub once at startup
 and then at most every 6 hours. Change it to your own fork, or set `updatecheck=off`.
@@ -114,7 +118,8 @@ analysis/            how CursorBuddy works, and what this clone does differently
 Rebuild after cloning:
 
 ```sh
-python3 tests_elfbuddy.py            # 391 checks, no window needed
+python3 tests_elfbuddy.py            # 393 checks, no window needed
+python3 github_probe.py              # the update check, against a stand-in repository
 python3 build_pack.py                # ElfBuddy.zip, and it proves zip == folder
 bash exe/test_launcher.sh            # the unpacker, driven for real
 python3 ElfBuddy/ElfBuddy.py --selftest     # needs a display

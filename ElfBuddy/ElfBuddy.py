@@ -72,6 +72,7 @@ DEFAULTS = {
     "updaterepo": "",          # owner/name on GitHub, or a full repo URL
     "updatecheck": "startup",  # off | startup | panel (who may ask GitHub)
     "updatetoken": "",         # optional token, ONLY for a private repo
+    "updateref": "main",       # branch or tag the check reads
 }
 
 # Tk only resizes a PhotoImage in whole steps, so a size preset IS the step,
@@ -553,8 +554,9 @@ def parse_repo(spec):
 MANIFEST_PATHS = ("ElfBuddy/manifest.json", "manifest.json", "app/manifest.json")
 
 
-def github_urls(owner, name, ref=GITHUB_REF):
+def github_urls(owner, name, ref=None):
     """The addresses one repository answers on. ref is a branch or a tag."""
+    ref = str(ref or GITHUB_REF).strip("/") or GITHUB_REF
     base = "%s/%s/%s" % (GITHUB_RAW, owner, name)
     api = "%s/repos/%s/%s" % (GITHUB_API, owner, name)   # GITHUB_API is the api root
     return {"manifests": ["%s/%s/%s" % (base, ref, p) for p in MANIFEST_PATHS],
@@ -782,7 +784,7 @@ def check_github(settings=None, buddy=None, force=False, notify=False, quiet=Fal
                     % (time.strftime("%Y-%m-%d %H:%M", time.localtime(float(gh["last_time"]))),
                        time.strftime("%H:%M", time.localtime(float(gh["last_time"]) + gap))))
             return ["Already checked recently"], dict(gh, update_available=None, throttled=True)
-    urls = github_urls(owner, name)
+    urls = github_urls(owner, name, s.get("updateref", GITHUB_REF))
     body, err, used = b"", "no manifest.json found in the repository", ""
     for cand in urls["manifests"]:
         status, body, err = http_get(cand, s.get("updatetoken", ""))
@@ -820,6 +822,7 @@ def check_github(settings=None, buddy=None, force=False, notify=False, quiet=Fal
                                  "your copy is newer than the repository"))
         if notes:
             out.append("GITHUB: " + notes.replace("\n", " / ")[:300])
+            info["notes"] = notes        # the notice window shows it, not just the log
         if asset:
             info["asset"] = asset
         if urls["downloads"] and info["update_available"]:

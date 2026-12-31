@@ -14,7 +14,11 @@
   `tkinter.messagebox` block the Tcl mainloop and would freeze the buddy behind his own popup.
 - README/manifest rewritten again: the old text said "there is no network code", which stopped
   being true the moment this feature landed.
-- Tests: 391 in `tests_elfbuddy.py`, plus `github_probe.py` (52 checks) which stands a local
+- `updateref` selects which branch or tag to read; the manifest is looked up at
+  `ElfBuddy/manifest.json`, then `manifest.json`, then `app/manifest.json`, so a fork that
+  keeps the program at the repository root works unchanged.
+- A 403 from api.github.com is reported as GitHub's 60/hour IP quota instead of a bare code.
+- Tests: 393 in `tests_elfbuddy.py`, plus `github_probe.py` (52 checks) which stands a local
   HTTP server in for the repository and drives every branch through the real socket stack.
 
 ## 1.3.0

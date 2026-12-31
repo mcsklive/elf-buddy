@@ -134,6 +134,7 @@ updatecheck ใน settings.txt) โปรแกรมจะขอ manifest.json
     updatecheck=panel         ถามเมื่อกดปุ่มเท่านั้น
     updatecheck=off           ไม่ต่อเน็ตเลย (ปลอดภัยสุดสำหรับเครื่องที่มีคนใช้ร่วม)
     updatetoken=              เว้นว่างได้ถ้า repo เป็น public
+    updateref=main                branch หรือ tag ที่โปรแกรมจะเข้าไปอ่าน (ค่าเริ่มต้น main)
 สิ่งที่ส่งออกไปข้างนอก: HTTPS GET หา github.com/raw.githubusercontent.com เท่านั้น หัวข้อ
 User-Agent: ElfBuddy-update-check/1 ไม่ส่งข้อมูลผู้ใช้ เครื่องตั้ง ค่าที่ตั้ง หรือรายชื่อบันทึกใดๆ
 ออกนอกเครื่อง และ **ไม่ดาวน์โหลดไฟล์มาวาง** ทุกอย่างยังต้อง copy เองเหมือนเดิม
@@ -374,8 +375,9 @@ settings.txt controls it:
     updatecheck=panel           only when you press the button
     updatecheck=off             no request, ever - this switches the one network feature off
     updatetoken=                leave empty for a public repository
+    updateref=main              which branch or tag to read (a tag like v1.4.0 works too)
 What leaves the machine: one HTTPS GET to github.com / raw.githubusercontent.com with the
-header User-Agent: ElfBuddy-update-check/1. No user name, no machine name, no settings,
+header User-Agent: ElfBuddy-update-check (pack v1.4.0). No user name, no machine name, no settings,
 no file list, no statistics, and no other address is ever contacted. It never downloads a
 file: updating is still you copying new files over the old ones and pressing Check for update.
 The check is remembered in elfbuddy_github.json (when, which repo, which version, and which

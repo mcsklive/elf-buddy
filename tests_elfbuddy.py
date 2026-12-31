@@ -35,10 +35,11 @@ print("settings contract (same key names as CursorBuddy)")
 CURSORBUDDY_KEYS = {"colour", "size", "sound", "sleepafter", "hidefullscreen",
                     "rotate", "turned", "cast", "everyminutes", "everyhours",
                     "logon", "yarnpointer"}
-# ElfBuddy keeps every CursorBuddy key and adds exactly six of its own: the control
-# panel, the file watcher, where its log is written, and the three keys that drive the
-# GitHub version question (repository, how often it may be asked, private-repo token).
-ELFBUDDY_KEYS = {"panel", "watch", "logfile", "updaterepo", "updatecheck", "updatetoken"}
+# ElfBuddy keeps every CursorBuddy key and adds exactly seven of its own: the control
+# panel, the file watcher, where its log is written, and the four keys that drive the
+# GitHub version question (repository, how often, which ref, private-repo token).
+ELFBUDDY_KEYS = {"panel", "watch", "logfile", "updaterepo", "updatecheck",
+                 "updatetoken", "updateref"}
 check("keys kept from CursorBuddy", set(eb.DEFAULTS) - CURSORBUDDY_KEYS, ELFBUDDY_KEYS)
 check("the CursorBuddy keys this pack implements are all still there",
       [k for k in ("colour", "size", "sound", "sleepafter", "hidefullscreen",
@@ -559,9 +560,12 @@ for flag in ('"--check-github"', '"--open-github"', "Check GitHub for an update"
     check("wired: %s" % flag.strip('"'), flag in src_txt, True)
 check("the startup hook is throttled and skipped in --selftest",
       "update_mode(s) == \"startup\" and \"--selftest\" not in argv" in src_txt, True)
-check("settings.txt carries the three new keys",
-      [k + "=" in open(os.path.join(PACK, "settings.txt"), encoding="utf-8").read()
-       for k in ("updaterepo", "updatecheck", "updatetoken")], [True, True, True])
+check("settings.txt carries the new keys, and points at the real repository",
+      [k in open(os.path.join(PACK, "settings.txt"), encoding="utf-8").read()
+       for k in ("updaterepo=mcsklive/elf-buddy", "updatecheck=", "updatetoken=", "updateref=")],
+      [True, True, True, True])
+check("the ref is a setting, so a tag can be read instead of a branch",
+      's.get("updateref", GITHUB_REF)' in src_txt, True)
 check("manifest describes the github check", "github" in manifest["update_check"], True)
 check("manifest release notes cover this version", eb.VERSION in manifest["release_notes"], True)
 check("the README tells the truth about the network",
