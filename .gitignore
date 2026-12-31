@@ -1,0 +1,26 @@
+# written while the program runs - never part of a build
+ElfBuddy/elfbuddy.log
+ElfBuddy/elfbuddy.pid
+ElfBuddy/elfbuddy_state.json
+ElfBuddy/elfbuddy_github.json
+.elfbuddy_bundle
+
+# the unpacked single-file exe drops its own copies beside it
+runtime/
+python.exe
+pythonw.exe
+
+# build output
+build/
+dist/
+payload/
+ElfBuddy.zip
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# the CI workflow is held back until the token has the Workflows permission
+# (GitHub refuses any push that adds or changes .github/workflows/* otherwise)
+.github/

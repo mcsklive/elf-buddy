@@ -1,0 +1,29 @@
+# ElfBuddy settings -- one key=value per line, same shape as CursorBuddy's settings.txt.
+# Edit while the program is closed, or while it runs: with watch=on the program notices
+# this file within 3 seconds and reloads it. Most keys are also in the right-click menu.
+colour=elf
+# size = tiny | xsmall | small | medium | large
+# (71 / 107 / 143 / 215 / 430 px tall) หรือพิมพ์ตัวเลขขั้นย่อเองได้ 1-8 เช่น size=5 -> 86 px
+size=medium
+sound=off
+sleepafter=90
+hidefullscreen=on
+rotate=on
+turned=on
+# control panel: open the update/log window when the program starts (on/off)
+panel=off
+# while running, notice edits to these files and reload settings + poses (on/off)
+watch=on
+# also append the log to elfbuddy.log next to the program (on/off)
+logfile=on
+# --- update check against the GitHub repository (the only thing that goes online) ---
+# updaterepo = owner/name (or paste the whole https://github.com/owner/name link)
+updaterepo=
+# updatecheck = startup (ask once when the program opens, at most every 6 h)
+#             | panel (only when you press the button) | off (never ask, no requests at all)
+updatecheck=startup
+# updatetoken = leave empty for a public repo. Only needed for a private one; it is stored
+#               in this file in plain text, so a private repo is not a good place for a machine
+#               you share with other people.
+updatetoken=
+updaterepo=mcsklive/elf-buddy

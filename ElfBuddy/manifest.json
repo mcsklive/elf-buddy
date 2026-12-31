@@ -1,0 +1,226 @@
+{
+  "pack": "ElfBuddy",
+  "version": "1.4.0",
+  "layout_modeled_on": "CursorBuddy.zip (Google Drive: New cursor / CursorBuddy.zip, 200,602 bytes)",
+  "artwork_source": "poses generated from uploads/IMG_7589.gif after the black background was keyed out",
+  "renderer": "raster PNG (Tk 8.6 PhotoImage) -- CursorBuddy instead draws vectors from hex palettes baked into the exe",
+  "trigger_vocabulary_source": "user32 GetAsyncKeyState polling + full-screen query, as in CursorBuddy; sway tricks come from the pointer position alone and work on any OS",
+  "poses": {
+    "hello": {
+      "file": "hello.png",
+      "trigger": "boot, and the wake-up call-out before he lies down",
+      "cursorbuddy_equivalent": "character shout on launch",
+      "source_image": "pose_01_wave_transparent.png",
+      "status": "direct"
+    },
+    "walk": {
+      "file": "walk.png",
+      "trigger": "mouse moving",
+      "cursorbuddy_equivalent": "walk",
+      "source_image": "pose_06_point_transparent.png",
+      "status": "direct"
+    },
+    "run": {
+      "file": "walk.png",
+      "trigger": "mouse moving faster than 26 px per 30 ms poll (about 870 px/s)",
+      "cursorbuddy_equivalent": "run, turning",
+      "source_image": "pose_06_point_transparent.png",
+      "status": "reused: the same walking art; step() only changes the bob rate (5 ticks instead of 8)"
+    },
+    "push": {
+      "file": "push.png",
+      "trigger": "button held while the pointer moves (Windows only)",
+      "cursorbuddy_equivalent": "drag yarn / push",
+      "source_image": "pose_12_push_transparent.png",
+      "status": "direct"
+    },
+    "cheer": {
+      "file": "cheer.png",
+      "trigger": "a click anywhere on the desktop (Windows only: GetAsyncKeyState)",
+      "cursorbuddy_equivalent": "left click, right click, middle click",
+      "source_image": "pose_04_thumbsup_transparent.png",
+      "status": "direct"
+    },
+    "jump": {
+      "file": "jump.png",
+      "trigger": "double-click or rapid clicking",
+      "cursorbuddy_equivalent": "double click",
+      "source_image": "pose_03_jump_transparent.png",
+      "status": "direct"
+    },
+    "sit": {
+      "file": "sip.png",
+      "trigger": "idle past a third of sleepafter",
+      "cursorbuddy_equivalent": "idle: sits",
+      "source_image": "pose_05_sit_cocoa_transparent.png",
+      "status": "direct"
+    },
+    "sleep": {
+      "file": "sleep.png",
+      "trigger": "idle past sleepafter",
+      "cursorbuddy_equivalent": "idle: lies down, then falls asleep",
+      "source_image": "pose_11_sleep_transparent.png",
+      "status": "direct"
+    },
+    "gift": {
+      "file": "gift.png",
+      "trigger": "a mouse button held without moving for about 1.2 s (Windows only, max once every 6 s)",
+      "cursorbuddy_equivalent": "none -- extra pose",
+      "source_image": "pose_02_gift_transparent.png",
+      "status": "extra"
+    },
+    "roll": {
+      "file": "roll.png",
+      "trigger": "mouse wheel over the sprite",
+      "cursorbuddy_equivalent": "turn the wheel, he rolls over",
+      "source_image": "pose_07_roll_transparent.png",
+      "status": "direct"
+    },
+    "nuzzle": {
+      "file": "nuzzle.png",
+      "trigger": "pointer reversed direction 3 or more times within 0.9 s, each leg at least 12 px",
+      "cursorbuddy_equivalent": "rub his face up and down on the pointer",
+      "source_image": "pose_08_nuzzle_transparent.png",
+      "status": "direct"
+    },
+    "dizzy": {
+      "file": "dizzy.png",
+      "trigger": "pointer reversed direction 5 or more times within 0.9 s, or 3+ times with 260 px of travel",
+      "cursorbuddy_equivalent": "shake the mouse hard, he gets dizzy",
+      "source_image": "pose_09_dizzy_transparent.png",
+      "status": "direct"
+    },
+    "lie": {
+      "file": "lie.png",
+      "trigger": "idle stage two, before sleep",
+      "cursorbuddy_equivalent": "idle: lies down",
+      "source_image": "pose_10_lie_transparent.png",
+      "status": "direct"
+    }
+  },
+  "states_waiting_for_art": {},
+  "art_complete": true,
+  "pose_files": [
+    "cheer.png",
+    "dizzy.png",
+    "gift.png",
+    "hello.png",
+    "jump.png",
+    "lie.png",
+    "nuzzle.png",
+    "push.png",
+    "roll.png",
+    "sip.png",
+    "sleep.png",
+    "walk.png"
+  ],
+  "only_shared_art": {
+    "run": "walk.png",
+    "note": "CursorBuddy also reuses the walk art and only changes the bob rate"
+  },
+  "extras": {
+    "animations": {
+      "ElfBuddy_walk.gif": "walk cycle, 20 frames, 300x250, 90 ms/frame, loops at 1.80 s",
+      "ElfBuddy_jump.gif": "crouch-jump-land, 21 frames, 240x330, mixed timing, loops at 1.92 s",
+      "note": "assembled from the same files in poses/, transparent background, not played by the program"
+    },
+    "pointers": {
+      "arrow.cur": "Normal Select, 32x32 32bpp, hotspot 4,2",
+      "arrow.ani": "Normal Select animated (bell swings), 8 frames at 8/60 s",
+      "hand.cur": "Hand / handpick, 32x32 32bpp, hotspot 15,4 on the fingertip",
+      "wait.ani": "Busy / AppStart, dot ring around a bell, 8 frames at 7/60 s",
+      "install_pointers.bat": "copies to %LOCALAPPDATA%\\ElfBuddy\\pointers and writes HKCU\\Control Panel\\Cursors only",
+      "restore_pointers.bat": "deletes exactly those values",
+      "note": "standalone Windows cursor files; the program does not install or need them"
+    },
+    "panel_window": "Toplevel with Check for update / Apply / Log folder / Clear / Quit ElfBuddy and the log text view"
+  },
+  "update_check": {
+    "button": "Control panel > Check for update (also --check-update, also in the right-click menu)",
+    "what_it_does": "computes sha256 for every watched file in the pack and compares it with the baseline stored in elfbuddy_state.json; the log lists added / removed / modified files",
+    "watched": [
+      "ElfBuddy.py",
+      "settings.txt",
+      "manifest.json",
+      "run.bat",
+      "README.txt",
+      "poses/*.png",
+      "animations/*.gif"
+    ],
+    "not_watched": [
+      "elfbuddy.log",
+      "elfbuddy_state.json",
+      "elfbuddy.pid",
+      "__pycache__",
+      "pointers/*"
+    ],
+    "network": "disk check: none. The separate \"Check GitHub\" button makes ONE HTTPS GET to github.com / raw.githubusercontent.com for manifest.json (and, only if that is unusable, for the latest release tag). It downloads no file, and updatecheck=off disables every request.",
+    "auto_reload": "watch=on re-checks a cheap size+mtime signature every 3 s; if it differs the hashes are compared and settings.txt + poses/ are re-read without a restart",
+    "restart_still_needed_for": "changes to ElfBuddy.py, because the running code is the old code",
+    "log": "elfbuddy.log, one timestamped line per event, trimmed to the newest 120 KB",
+    "state": "elfbuddy_state.json, delete it to record a new baseline",
+    "new_settings_keys": {
+      "panel": "off",
+      "watch": "on",
+      "logfile": "on",
+      "updaterepo": "",
+      "updatecheck": "startup",
+      "updatetoken": ""
+    },
+    "github": {
+      "button": "Control panel > Check GitHub / ตรวจจาก GitHub (also right-click menu, also --check-github)",
+      "question_it_asks": "what version does the repository's manifest.json declare?",
+      "compares": "version_tuple(installed) vs version_tuple(remote), padded so 1.4 == 1.4.0",
+      "fallback": "no readable manifest -> GET /releases/latest and use its tag_name",
+      "when_newer": "log line \"UPDATE AVAILABLE: ...\" always; on Windows also a topmost MessageBoxW (Yes = open the release page in the browser, No = nothing); without a window the same text is printed",
+      "never": "downloads a file, runs a downloaded file, sends settings/paths/user data, or contacts any host but api.github.com / raw.githubusercontent.com / github.com",
+      "throttle": "6 h between automatic checks (5 min after a failure); the button and --check-github force it",
+      "repeated": "one release number is announced once, remembered in elfbuddy_github.json",
+      "settings": {
+        "updaterepo": "owner/name or a full repo URL",
+        "updatecheck": "startup | panel | off",
+        "updatetoken": "only for a private repository, stored in plain text"
+      },
+      "headers_sent": {
+        "User-Agent": "ElfBuddy-update-check/1",
+        "Accept": "application/vnd.github+json"
+      },
+      "tested_by": "github_probe.py (a local HTTP server plays the repository: newer, equal, older, not json, missing, tag fallback, throttled, repeated, unreachable, unset) and a live call to api.github.com"
+    }
+  },
+  "exe_build": {
+    "file": "ElfBuddy.exe",
+    "what": "one file that carries the whole pack: a pruned CPython 3.12 runtime with Tk plus ElfBuddy.py and its folders, unpacked next to the exe on first run",
+    "built_with": "Go launcher (launcher.go, GOOS=windows GOARCH=amd64, CGO_ENABLED=0) + python-build-standalone cpython-3.12.16 x86_64-pc-windows-msvc install_only",
+    "runtime_pruned": "include/, libs/, *.pdb, Lib/test, Lib/idlelib, Lib/turtledemo, Lib/ensurepip, Lib/lib2to3, site-packages/pip, tcl/tix8.4.3, tcl/nmake, *.lib, sqlite/ssl/_msi/_wmi and *_test* extension modules",
+    "tk_kept": "DLLs/_tkinter.pyd, DLLs/tcl86t.dll, DLLs/tk86t.dll, tcl/tcl8.6, tcl/tk8.6, Lib/tkinter",
+    "where_files_go": "the folder that holds ElfBuddy.exe; if that folder is read-only it uses %LOCALAPPDATA%\\ElfBuddy",
+    "user_files": "settings.txt, poses/, animations/, README.txt and elfbuddy.log are created only when missing and are never overwritten by a new exe",
+    "restart": "ElfBuddy.exe is watched, so replacing it shows up in the log and asks for a restart (the running code is the old build)",
+    "no_install": "nothing has to be installed and no PATH change is made; the bundled python is only used by this exe",
+    "signed": "no - the exe is unsigned, so Windows SmartScreen may warn on first run (More info, Run)",
+    "size_bytes": 18214400,
+    "sha256": "649c68faf3d35a033e3f292c751e14fed2082e5ba953d7534ef8f6944d392503",
+    "format": "PE32+ executable (GUI) x86-64, built by cross-compiling with Go, never executed on a Windows machine by the author",
+    "sources_in_the_pack": "the launcher lives in exe/ (launcher.go, build_exe.sh, test_launcher.sh)",
+    "self_reference_note": "size_bytes and sha256 describe ElfBuddy.exe standing next to this file. The copy of manifest.json packed inside the exe is the build-time one and cannot carry the hash of the file that contains it, so this folder copy is the authoritative one. Only these bookkeeping fields differ; ElfBuddy.py, README.txt, settings.txt, run.bat and every pose inside the exe are byte-identical to the copies in this folder (verified by hash).",
+    "contains": "ElfBuddy 1.4.0 pack (27 files) + trimmed CPython 3.12 with Tk"
+  },
+  "detection": {
+    "poll_ms": 30,
+    "walk": "more than 3 px moved since the last poll",
+    "run": "more than 26 px moved since the last poll",
+    "sit": "pointer stopped (2 px or less), and it is also the default when idle",
+    "lie_and_sleep": "idle past sleepafter; the first time he plays wake (hello) first",
+    "nuzzle": "Jiggle: 3 direction reversals in 0.9 s, each leg 12 px or more",
+    "dizzy": "Jiggle: 5 reversals in 0.9 s, or 3 reversals with 260 px of travel",
+    "gift": "button down, movement 2 px or less, held 1.2 s; at most once every 6 s",
+    "cooldown": "sway tricks 1.2-1.6 s, gift once every 6 s",
+    "log_lines": "each firing writes one line, e.g. \"TRICK: dizzy -- you shook the pointer hard\"",
+    "tested_by": "tests_elfbuddy.py (unit) and live_sway_probe.py (real xdotool pointer)"
+  },
+  "release_notes": {
+    "1.4.0": "GitHub update check: the app asks the repository whether a newer version exists and tells the user. Nothing is downloaded; updatecheck=off turns it off.",
+    "1.3.0": "mouse sway -> nuzzle, hard shake -> dizzy, hold still -> gift became real triggers; fixed a bob that walked the buddy out of his own frame; README/manifest rewritten to match what the code actually does."
+  }
+}

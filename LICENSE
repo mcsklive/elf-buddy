@@ -1,0 +1,31 @@
+MIT License
+
+Copyright (c) 2026 the ElfBuddy author
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Artwork note. The character images under ElfBuddy/poses/, ElfBuddy/animations/ and
+ElfBuddy/pointers/ are derived from a private photograph of a real person's own
+character, supplied by the owner of this repository for personal use. The MIT grant
+above covers the code. The artwork is not licensed for resale, for merchandise, or
+for use as the identity of another product or account. If you want to build your own
+buddy, replace the PNGs in ElfBuddy/poses/ -- manifest.json documents which file each
+state loads, and README.txt explains the colour-key rule a new pose must follow.
