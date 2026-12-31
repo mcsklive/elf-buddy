@@ -185,7 +185,16 @@
         "User-Agent": "ElfBuddy-update-check/1",
         "Accept": "application/vnd.github+json"
       },
-      "tested_by": "github_probe.py (a local HTTP server plays the repository: newer, equal, older, not json, missing, tag fallback, throttled, repeated, unreachable, unset) and a live call to api.github.com"
+      "tested_by": "github_probe.py (a local HTTP server plays the repository: newer, equal, older, not json, missing, tag fallback, throttled, repeated, unreachable, unset) and a live call to api.github.com",
+      "reads": "https://raw.githubusercontent.com/<updaterepo>/<GITHUB_REF>/ElfBuddy/manifest.json",
+      "manifest_candidates": [
+        "ElfBuddy/manifest.json",
+        "manifest.json",
+        "app/manifest.json"
+      ],
+      "repository": "https://github.com/mcsklive/elf-buddy  (updaterepo prefilled in settings.txt)",
+      "release": "https://github.com/mcsklive/elf-buddy/releases/tag/v1.4.0 - assets ElfBuddy-1.4.0.zip + ElfBuddy.exe",
+      "rate_limit": "api.github.com allows 60 unauthenticated requests per hour per IP; when it says 403 the log explains 'GitHub is rate limiting this network right now'. The manifest read is on raw.githubusercontent.com and is not affected."
     }
   },
   "exe_build": {
