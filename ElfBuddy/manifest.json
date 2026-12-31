@@ -233,5 +233,15 @@
   "release_notes": {
     "1.4.0": "GitHub update check: the app asks the repository whether a newer version exists and tells the user. Nothing is downloaded; updatecheck=off turns it off.",
     "1.3.0": "mouse sway -> nuzzle, hard shake -> dizzy, hold still -> gift became real triggers; fixed a bob that walked the buddy out of his own frame; README/manifest rewritten to match what the code actually does."
+  },
+  "release": {
+    "version": "1.4.0",
+    "notes": "Check GitHub inside the app: it asks this repository once, and if the version here is newer it shows a notice with an Open-the-download-page button. Nothing is ever downloaded - and updatecheck=off switches the request off entirely.",
+    "notes_th": "กด Check GitHub ในแอปได้ มันจะถาม repo ครั้งเดียว ถ้าเวอร์ชันใน repo ใหม่กว่าจะมีหน้าต่างเด้งข้างตัวน้องพร้อมปุ่มไปหน้าดาวน์โหลด โปรแกรมไม่ดาวน์โหลดไฟล์เอง และตั้ง updatecheck=off เพื่อปิดไม่ให้ต่อเน็ตเลยก็ได้",
+    "asset": "ElfBuddy-1.4.0.zip",
+    "asset_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.0/ElfBuddy-1.4.0.zip",
+    "exe_url": "https://github.com/mcsklive/elf-buddy/releases/download/v1.4.0/ElfBuddy.exe",
+    "sha256_zip": "b9be07685743789c725496d7630e3153ab7564e8de3303ed11afce8cab09a81f",
+    "sha256_exe": "49d8db5f0c9a4f69921b26b6c32f565cb8066076cf12814e5097950fae225207"
   }
 }
